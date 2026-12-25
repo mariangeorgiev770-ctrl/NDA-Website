@@ -1,0 +1,16 @@
+#!/bin/sh
+
+# Don't publish intermediate commits while Git is replaying a rebase.
+git_dir=$(git rev-parse --git-dir 2>/dev/null) || exit 0
+if [ -d "$git_dir/rebase-merge" ] || [ -d "$git_dir/rebase-apply" ]; then
+  exit 0
+fi
+
+# A commit made with detached HEAD has no branch to publish.
+branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null) || exit 0
+
+if ! git push origin "HEAD:refs/heads/$branch"; then
+  printf '\nCommit created, but the automatic push to origin/%s failed. Run: git push origin %s\n' "$branch" "$branch" >&2
+fi
+
+exit 0
