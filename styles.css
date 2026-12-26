@@ -28,7 +28,8 @@ em {font:italic 1.04em/1 Georgia,serif;color:var(--gold)}
 .container {width:min(86%,1500px);margin-inline:auto}
 .eyebrow,.signature span,.scroll-cue,.project-chip,.mini-label {text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:.16em}
 .eyebrow {color:var(--gold);margin-bottom:26px;display:flex;align-items:center;gap:12px}
-.star {font-size:24px;line-height:1}
+.star {display:block;flex:none;width:24px;height:24px;animation:star-roll 8s linear infinite}
+@keyframes star-roll {to {transform:rotate(360deg)}}
 .button,.text-link,.back-top {display:inline-flex;align-items:center;justify-content:center;gap:20px;font-size:14px;font-weight:700}
 .button {padding:16px 24px;min-height:54px;border-radius:99px;background:var(--ink);color:var(--paper);transition:background .3s,color .3s}
 .button svg,.text-link svg,.direct-email svg {width:18px;transition:transform .35s}
@@ -105,6 +106,7 @@ h1 {font-size:clamp(50px,min(7.5vw,10svh),144px);line-height:1}
 .cinematic {--travel:175svh}
 .cinematic:after {content:"";display:block;height:var(--travel)}
 .cinematic .pinned {position:sticky;top:0;overflow:hidden}
+#smooth-content .cinematic .pinned {position:relative}
 .cinematic .stage {position:absolute;inset:0;height:100dvh}
 .cinematic .inside {z-index:4;min-height:100dvh;background:none}
 .cinematic #intro {top:var(--travel)}
@@ -272,6 +274,7 @@ body:not([data-lang]) .header {background:#0b0b0a}
   .section-heading {margin-bottom:36px}
   .section-heading .body-copy {margin-top:20px;max-width:44ch}
   .eyebrow {font-size:10px;margin-bottom:18px}
+  .star {width:20px;height:20px}
   .service-top {flex-direction:row;align-items:center;margin-bottom:20px}
   .service-link {position:absolute;top:28px;right:0}
   .service-link:before {display:none}

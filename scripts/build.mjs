@@ -32,7 +32,7 @@ for (const [lang, c] of Object.entries(content)) {
  <link rel="preload" href="${base}assets/fonts/manrope-${lang === 'bg' ? 'cyrillic' : 'latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" as="image" fetchpriority="high" href="${base}assets/fjord-mobile.webp" media="(max-width: 760px)">
  <link rel="preload" as="image" fetchpriority="high" href="${base}assets/fjord.webp" media="(min-width: 761px)">
- <link rel="stylesheet" href="${base}styles.css"><script src="${base}assets/gsap.min.js" defer></script><script src="${base}assets/ScrollTrigger.min.js" defer></script><script src="${base}site.js" defer></script>
+ <link rel="stylesheet" href="${base}styles.css"><script src="${base}assets/gsap.min.js" defer></script><script src="${base}assets/ScrollTrigger.min.js" defer></script><script src="${base}assets/ScrollSmoother.min.js" defer></script><script src="${base}site.js" defer></script>
  <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'Nord Digital Agency',email:contact.email,description:c.description,...(origin?{url:origin,logo:`${origin}/assets/logo.svg`}:{})})}</script>
 </head>
 <body data-lang="${lang}">
@@ -82,8 +82,8 @@ await writeFile('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xml
 await mkdir('dist/en',{recursive:true});
 await mkdir('dist/assets/fonts',{recursive:true});
 for (const file of ['index.html','en/index.html','privacy.html','en/privacy.html','styles.css','site.js','robots.txt','sitemap.xml','_headers']) await copyFile(file,`dist/${file}`);
-for (const file of ['gsap.min.js','ScrollTrigger.min.js']) await copyFile(`node_modules/gsap/dist/${file}`,`assets/${file}`);
-const files = ['fjord.webp','fjord-mobile.webp','laptop.webp','aurora.webp','gsap.min.js','ScrollTrigger.min.js','social.jpg','logo.svg','favicon.svg'];
+for (const file of ['gsap.min.js','ScrollTrigger.min.js','ScrollSmoother.min.js']) await copyFile(`node_modules/gsap/dist/${file}`,`assets/${file}`);
+const files = ['fjord.webp','fjord-mobile.webp','laptop.webp','aurora.webp','gsap.min.js','ScrollTrigger.min.js','ScrollSmoother.min.js','social.jpg','logo.svg','favicon.svg'];
 for (const name of await readdir('assets')) {
  if (files.includes(name) || /^(luxury-hotel|luxury-dental)-(768|1536)\.(avif|webp)$/.test(name)) {
   await copyFile(`assets/${name}`,`dist/assets/${name}`);

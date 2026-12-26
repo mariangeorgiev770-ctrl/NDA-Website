@@ -145,6 +145,37 @@ function initMotion() {
   const power = device.querySelector('.power');
   const controls = hero.querySelector('.scene-controls');
   const motion = gsap.matchMedia();
+  let smoother;
+  if (window.ScrollSmoother) {
+    gsap.registerPlugin(ScrollSmoother);
+    const wrapper = document.createElement('div');
+    const content = document.createElement('div');
+    wrapper.id = 'smooth-wrapper';
+    content.id = 'smooth-content';
+    const main = document.querySelector('main');
+    main.before(wrapper);
+    wrapper.append(content);
+    content.append(main, document.querySelector('footer'));
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
+      smoother = ScrollSmoother.create({wrapper,content,smooth:.8,smoothTouch:0,effects:false});
+      const navigate = event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const hash = link.getAttribute('href');
+        const target = hash === '#' ? main : document.getElementById(hash.slice(1));
+        if (!target) return;
+        event.preventDefault();
+        smoother.scrollTo(hash === '#' ? 0 : target,true,`top ${header.offsetHeight}px`);
+        history.pushState(null,'',hash);
+      };
+      document.addEventListener('click',navigate);
+      return () => {
+        document.removeEventListener('click',navigate);
+        smoother.kill();
+        smoother = null;
+      };
+    });
+  }
 
   motion.add('(prefers-reduced-motion: no-preference)', () => {
     hero.classList.add('cinematic');
@@ -166,6 +197,7 @@ function initMotion() {
       defaults:{ease:'none'},
       scrollTrigger:{
         trigger:hero, start:'top top', end:endY, scrub:.23,
+        pin:smoother ? hero.querySelector('.pinned') : false, pinSpacing:false,
         invalidateOnRefresh:true, onUpdate:self => setInteractive(self.progress)
       }
     });
