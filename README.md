@@ -40,7 +40,7 @@ The current email is `nordagency.business@gmail.com`, configured once at the top
 
 The enquiry form POSTs directly to `https://formsubmit.co/ajax/RECIPIENT` over HTTPS. No email password, API secret or custom server is needed. The email contains the visitor's name, email, business, selected service, message, preferred call time and page language. Reply-To is set to the visitor's email. No automatic reply is sent to the visitor and no appointment is booked.
 
-The submit button and inputs are disabled while sending. A confirmed successful provider response shows the thank-you state and clears the form. Server rejection, invalid responses, network errors or a 20-second timeout preserve the inputs and offer retry/direct email. The browser does not automatically retry, avoiding unintended duplicate messages. Success confirms acceptance by FormSubmit, not proof of inbox delivery.
+The submit button and inputs are disabled while sending. A confirmed successful provider response shows the thank-you state and clears the form. Server rejection, invalid responses, network errors or a 20-second timeout preserve the inputs and offer retry/direct email plus a user-triggered standard HTML form submission. The browser does not automatically retry, avoiding unintended duplicate messages. Success confirms acceptance by FormSubmit, not proof of inbox delivery.
 
 A hidden honeypot and FormSubmit's own filtering provide basic spam handling. CAPTCHA is disabled for this AJAX flow. The form does not persist personal data in browser storage; only submission sends the details to the provider. The provider documents a 30-day submission archive. The privacy page describes this processing and links to the provider policy.
 
@@ -63,7 +63,7 @@ npm.cmd run build
 
 This adds canonical URLs, Bulgarian/English/x-default alternates, absolute social image URLs, organization URL, a two-page sitemap and crawlable robots.txt. Deploy `dist/` to a static host serving HTTPS. The `_headers` file provides caching and security headers for hosts that support that format; configure equivalent headers elsewhere. Enable the host's Brotli/gzip compression.
 
-Before public launch, fill in the real operator/company and hosting details in the privacy copy, confirm delivery from the public domain and connect a booking calendar if wanted. The current privacy page explains the form's actual use of FormSubmit; it is not a completed company-specific legal notice. The `_headers` Content Security Policy explicitly permits connections and form submissions to `https://formsubmit.co`.
+Before public launch, fill in the real operator/company and hosting details in the privacy copy, confirm delivery from the public domain and connect a booking calendar if wanted. The current privacy page explains the form's actual use of FormSubmit; it is not a completed company-specific legal notice. The `_headers` Content Security Policy explicitly permits connections and form submissions to `https://formsubmit.co` on hosts that support `_headers` (such as Cloudflare Pages and Netlify). GitHub Pages does not apply `_headers`; the form itself still submits to FormSubmit from the browser. Local preview and GitHub Pages both need internet access to reach FormSubmit, and the recipient must be activated there. A repository upload alone does not run an email server.
 
 To return to a preview build:
 

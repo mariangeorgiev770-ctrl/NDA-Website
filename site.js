@@ -16,6 +16,7 @@
   const fieldset = document.getElementById('contact-fields');
   const result = document.querySelector('.email-result');
   const status = document.getElementById('form-status');
+  const fallbackButton = document.getElementById('form-fallback');
   const submitButton = form.querySelector('[type="submit"]');
   const submitLabel = form.querySelector('[data-submit-label]');
   let requestState = 'idle';
@@ -114,6 +115,21 @@
       submitLabel.textContent = config.submit;
     }
   });
+  fallbackButton.addEventListener('click', () => {
+    if (requestState !== 'idle' || !form.reportValidity()) return;
+    const service = form.elements.service;
+    service.value = config.services[service.value] || config.fields.select;
+    let replyTo = form.elements._replyto;
+    if (!replyTo) {
+      replyTo = document.createElement('input');
+      replyTo.type = 'hidden';
+      replyTo.name = '_replyto';
+      form.append(replyTo);
+    }
+    replyTo.value = form.elements.email.value.trim();
+    form.elements._captcha.value = 'false';
+    HTMLFormElement.prototype.submit.call(form);
+  });
   document.getElementById('new-enquiry').addEventListener('click', () => {
     requestState = 'idle';
     result.hidden = true;
@@ -137,6 +153,8 @@ function initMotion() {
   if (!window.gsap || !window.ScrollTrigger) return;
 
   gsap.registerPlugin(ScrollTrigger);
+  // Browser chrome resizing on phones must not restart a scrubbed zoom.
+  ScrollTrigger.config({ignoreMobileResize:true});
   const hero = document.querySelector('.hero');
   const stage = hero.querySelector('.stage');
   const intro = hero.querySelector('.inside');
@@ -145,8 +163,11 @@ function initMotion() {
   const power = device.querySelector('.power');
   const controls = hero.querySelector('.scene-controls');
   const motion = gsap.matchMedia();
+  const touchOnly = ScrollTrigger.isTouch === 1;
   let smoother;
-  if (window.ScrollSmoother) {
+  // Native sticky positioning follows touch scrolling on the compositor.
+  // Even with smoothTouch:0, ScrollSmoother replaces it with JS pinning.
+  if (window.ScrollSmoother && !touchOnly) {
     gsap.registerPlugin(ScrollSmoother);
     const wrapper = document.createElement('div');
     const content = document.createElement('div');
@@ -179,6 +200,7 @@ function initMotion() {
 
   motion.add('(prefers-reduced-motion: no-preference)', () => {
     hero.classList.add('cinematic');
+    hero.classList.toggle('touch-scene', touchOnly);
     // The pinned panel can grow to fit the introduction on very short screens.
     const endY = () => hero.querySelector('#intro').offsetTop;
     const setInteractive = progress => {
@@ -214,6 +236,10 @@ function initMotion() {
       .fromTo(intro,{autoAlpha:0},{autoAlpha:1,duration:.14},.78)
       .to('.intro-content > *',{opacity:1,y:0,stagger:.034,duration:.118,ease:'power2.out'},.78);
 
+    // Hide the enlarged laptop once the introduction fully covers it.
+    // Reversing the timeline restores the scene before the introduction fades.
+    if (touchOnly) tl.set(stage, {visibility:'hidden'}, .92);
+
     let travel;
     function enter(event) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -243,7 +269,7 @@ function initMotion() {
       cancel();
       links.forEach(link => link.removeEventListener('click',enter));
       interrupts.forEach(type => removeEventListener(type,cancel));
-      hero.classList.remove('cinematic');
+      hero.classList.remove('cinematic', 'touch-scene');
       intro.inert = power.inert = controls.inert = false;
     };
   });

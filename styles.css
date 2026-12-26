@@ -108,7 +108,14 @@ h1 {font-size:clamp(50px,min(7.5vw,10svh),144px);line-height:1}
 .cinematic .pinned {position:sticky;top:0;overflow:hidden}
 #smooth-content .cinematic .pinned {position:relative}
 .cinematic .stage {position:absolute;inset:0;height:100dvh}
-.cinematic .inside {z-index:4;min-height:100dvh;background:none}
+.cinematic .inside {z-index:4;min-height:100dvh}
+.cinematic:not(.touch-scene) .inside {background:none}
+/* Keep the zoom and its exit stable while mobile browser chrome moves.
+   The large viewport also covers the screen when the address bar is hidden. */
+@media (hover:none) and (pointer:coarse) {
+  .cinematic .stage {height:100lvh}
+  .cinematic .inside {min-height:100lvh}
+}
 .cinematic #intro {top:var(--travel)}
 .section {padding-block:clamp(84px,9vw,162px)}
 .section-heading {display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:clamp(48px,5vw,86px)}
@@ -213,6 +220,7 @@ input::placeholder,textarea::placeholder {font-size:13px;color:#686766}
 .form-note a,#form-status a,.privacy-page a {text-decoration:underline}
 .form-submit:disabled {opacity:.65;cursor:wait}
 #form-status {margin-top:16px;padding:12px;background:#ffe8de;color:#7a2d15;overflow-wrap:anywhere}
+#form-fallback {margin-top:12px;padding:8px 12px;border:1px solid currentColor;border-radius:2px;background:transparent;color:inherit;font:inherit;font-size:.9em;text-decoration:underline;cursor:pointer}
 .project-dialog {width:min(700px,94%);padding:0}
 .dialog-project-image img {height:240px;object-fit:cover}
 .project-dialog-content {padding:36px}

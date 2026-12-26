@@ -53,6 +53,7 @@ for (const [lang,path] of [['bg','/'],['en','/en/']]) {
   await dialog.locator('[name="business"]').fill('Хотел & Клиника');
   await dialog.locator('[name="message"]').fill('Сайт на български & English.');
   await dialog.locator('[name="time"]').fill('Вторник 14:00');
+  await dialog.evaluate(el=>Promise.all(el.getAnimations().map(animation=>animation.finished)));
   const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
   expect(results.violations).toEqual([]);
   await dialog.locator('[type="submit"]').click();
@@ -247,4 +248,45 @@ test('reduced motion keeps the introduction reachable without a scroll timeline'
  await expect(page.locator('h1')).toBeInViewport();
  await expect(page.locator('.hero-actions [data-contact]')).toBeInViewport();
 });
+
+for (const path of ['/', '/en/']) {
+ test(`touch phone keeps the laptop pinned through zoom and exits smoothly: ${path}`,async({browser})=>{
+  // A narrow desktop viewport does not exercise the touch scrolling path.
+  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:3});
+  const page=await context.newPage();
+  await page.goto(path);
+  await page.evaluate(()=>document.fonts.ready);
+  await expect(page.locator('.pinned')).toHaveCSS('position','sticky');
+  await page.locator('.power').tap();
+  await expect(page.locator('.inside')).toBeFocused();
+  await expect(page.locator('.hero-actions')).toHaveCSS('opacity','1');
+  await expect(page.locator('.stage')).toBeHidden();
+  await expect(page.locator('.inside')).toHaveCSS('background-image',/aurora\.webp/);
+  for (const progress of [.95,.75,.4,.7,1,1.02,1.08]) {
+   const geometry=await page.evaluate(async progress=>{
+    const end=document.querySelector('#intro').offsetTop;
+    window.scrollTo(0,Math.round(end*progress));
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    const pinned=document.querySelector('.pinned').getBoundingClientRect();
+    return {top:pinned.top,expected:-Math.max(0,scrollY-end),overflow:document.documentElement.scrollWidth>innerWidth};
+   },progress);
+   expect(geometry.top).toBeCloseTo(geometry.expected,0);
+   expect(geometry.overflow).toBe(false);
+   if (progress === .4) await expect(page.locator('.chassis')).toBeVisible();
+   if (progress >= 1) await expect(page.locator('.stage')).toBeHidden();
+  }
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await expect(page.locator('.power')).toHaveCSS('opacity','1');
+  // Real orientation/width changes still recalculate the zoom.
+  await page.setViewportSize({width:844,height:390});
+  await page.waitForTimeout(350);
+  await page.locator('.skip-intro').tap();
+  await expect(page.locator('.stage')).toBeHidden();
+  await expect(page.locator('.hero-actions [data-contact]')).toBeInViewport();
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(page.locator('.hero')).not.toHaveClass(/cinematic/);
+  await expect(page.locator('.chassis')).toBeVisible();
+  await context.close();
+ });
+}
 

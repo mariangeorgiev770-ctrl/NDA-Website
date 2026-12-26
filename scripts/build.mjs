@@ -65,12 +65,12 @@ for (const [lang, c] of Object.entries(content)) {
     <p class="form-note">${c.formNote} <a href="${base}${lang==='bg'?'privacy.html':'en/privacy.html'}">${c.privacy}</a></p>
     <button class="button button-dark form-submit" type="submit"><span data-submit-label>${c.formSubmit}</span>${arrow}</button>
    </fieldset>
-   <p id="form-status" role="status" tabindex="-1" hidden><span></span> <a href="mailto:${contact.email}">${contact.email}</a>.</p>
+   <p id="form-status" role="status" tabindex="-1" hidden><span></span> <a href="mailto:${contact.email}">${contact.email}</a>. <button type="button" id="form-fallback">${c.formFallback}</button></p>
   </form>
   <div class="email-result" hidden><h3 id="form-success-title" tabindex="-1">${c.formSuccessTitle}</h3><p role="status">${c.formSuccess}</p><button type="button" class="button button-dark" id="new-enquiry">${c.formAgain}${arrow}</button></div>
  </dialog>
  ${c.projects.map((p,i)=>`<dialog class="project-dialog" id="project-${p.id}" aria-labelledby="project-title-${p.id}"><button class="dialog-close" type="button" aria-label="${c.close}">×</button>${image(i===0?'luxury-dental':'luxury-hotel',p.alt,'dialog-project-image')}<div class="project-dialog-content"><p class="eyebrow">${c.concept} / ${p.name}</p><h2 id="project-title-${p.id}">${p.heading}</h2><p>${p.text}</p><ul>${p.features.map(x=>`<li>${x}</li>`).join('')}</ul><p class="form-note">${c.conceptNote}</p>${button(c.book)}</div></dialog>`).join('')}
- <script type="application/json" id="contact-config">${JSON.stringify({email:contact.email,bookingUrl:contact.bookingUrl,endpoint:`https://formsubmit.co/ajax/${contact.email}`,lang,services:c.services.map(x=>x.title),fields:c.fields,submit:c.formSubmit,sending:c.formSending,error:c.formError,required:c.formRequired})}</script>
+ <script type="application/json" id="contact-config">${JSON.stringify({email:contact.email,bookingUrl:contact.bookingUrl,endpoint:`https://formsubmit.co/ajax/${contact.email}`,lang,services:c.services.map(x=>x.title),fields:c.fields,submit:c.formSubmit,sending:c.formSending,error:c.formError,fallback:c.formFallback,required:c.formRequired})}</script>
 </body></html>`;
  await mkdir(lang==='bg'?'.':'en',{recursive:true});
  await writeFile(lang==='bg'?'index.html':'en/index.html',html);
