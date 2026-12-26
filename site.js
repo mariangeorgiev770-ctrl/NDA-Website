@@ -159,6 +159,9 @@ function initMotion() {
     // Zoom around the centre of the actual glass, including on portrait screens.
     const zoom = () => 1.02 * Math.max(stage.clientWidth / screen.clientWidth, stage.clientHeight / screen.clientHeight);
     const lift = () => stage.clientHeight / 2 - device.offsetTop - device.offsetHeight * .412;
+    // Hide every staggered item before the intro layer becomes visible.
+    // A staggered from tween can restore later items before their turn starts.
+    gsap.set('.intro-content > *', {opacity:0,y:32});
     const tl = gsap.timeline({
       defaults:{ease:'none'},
       scrollTrigger:{
@@ -177,7 +180,7 @@ function initMotion() {
       .to('.boot', {opacity:0,duration:.16},.32)
       .to(device, {scale:zoom,y:lift,duration:.76,ease:'power1.inOut'},.055)
       .fromTo(intro,{autoAlpha:0},{autoAlpha:1,duration:.14},.78)
-      .from('.intro-content > *',{opacity:0,y:32,stagger:.034,duration:.118,ease:'power2.out'},.78);
+      .to('.intro-content > *',{opacity:1,y:0,stagger:.034,duration:.118,ease:'power2.out'},.78);
 
     let travel;
     function enter(event) {

@@ -174,6 +174,39 @@ test('reduced motion and content without JavaScript',async({browser})=>{
 
 
 for (const [width, height] of [[1440,900],[390,844]]) {
+ test(`reveals never flash backwards after power-on at ${width}px`,async({page})=>{
+  await page.setViewportSize({width,height});
+  await page.goto('/en/');
+  await page.evaluate(()=>{
+   const elements=[...document.querySelectorAll('.intro-content > *, .reveal')];
+   let previous=elements.map(el=>Number(getComputedStyle(el).opacity));
+   window.revealDrops=[];
+   const sample=()=>{
+    const current=elements.map(el=>Number(getComputedStyle(el).opacity));
+    current.forEach((value,i)=>{
+     if(value<previous[i]-.02)window.revealDrops.push({element:elements[i].className,from:previous[i],to:value});
+    });
+    previous=current;
+    window.revealFrame=requestAnimationFrame(sample);
+   };
+   sample();
+  });
+  await page.locator('.power').click();
+  await expect(page.locator('.inside')).toBeFocused();
+  await expect(page.locator('.hero-actions')).toHaveCSS('opacity','1');
+  for(const section of ['#services','#concepts','#approach','#faq','#contact']){
+   await page.locator(section).evaluate(el=>window.scrollTo(0,el.offsetTop));
+   await expect(page.locator(`${section} h2`)).toHaveCSS('opacity','1');
+  }
+  // Layout refreshes (including FAQ expansion) must not restart completed reveals.
+  await page.evaluate(()=>ScrollTrigger.refresh());
+  await page.waitForTimeout(100);
+  expect(await page.evaluate(()=>{
+   cancelAnimationFrame(window.revealFrame);
+   return window.revealDrops;
+  })).toEqual([]);
+ });
+
  test(`laptop powers on, covers the viewport and reverses at ${width}px`,async({page})=>{
   await page.setViewportSize({width,height});
   await page.goto('/en/');
