@@ -56,6 +56,11 @@ em {font:italic 1.04em/1 Georgia,serif;color:var(--gold)}
 .languages {gap:8px;font-size:12px;font-weight:700;color:#aba9a4}
 .languages [aria-current] {color:#fff}
 .languages span {opacity:.55}
+.header-social {display:flex;align-items:center;gap:12px;margin-left:calc(clamp(20px,2.4vw,48px)*-0.42)}
+.header-social a {display:grid;place-items:center;width:34px;height:34px;border:1px solid #ffffff20;border-radius:50%;color:#d8d5ce;transition:color .25s,border-color .25s,background .25s,transform .25s}
+.header-social svg {width:17px;height:17px}
+.header-social a:hover {color:var(--gold);border-color:#f2c37c88;background:#f2c37c12;transform:translateY(-2px)}
+.header-social a:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
 .menu-toggle,.mobile-nav {display:none}
 
 /* The scene is also a complete, static cover when motion is disabled. */
@@ -196,6 +201,9 @@ details[open] summary,summary:hover {color:var(--gold)}
 .footer-top,.footer-bottom {padding-block:32px;gap:16px}
 .footer-bottom {border-top:1px solid var(--line);color:var(--quiet);font-size:12px}
 .footer-top p {font-size:14px;color:var(--quiet)}
+.social-links {display:flex;align-items:center;gap:18px;font-size:13px}
+.social-links a {transition:color .25s}
+.social-links a:hover {color:var(--gold)}
 .back-top span {color:var(--gold);font-size:22px}
 
 .modal-open {overflow:hidden}
@@ -264,7 +272,10 @@ body:not([data-lang]) .header {background:#0b0b0a}
   :root {--nav:74px;--fjord:url('./assets/fjord-mobile.webp')}
   .brand {font-size:29px;gap:5px}
   .brand>svg {width:32px}
-  .header-actions {gap:16px}
+  .header-actions {gap:12px}
+  .header-social {gap:8px;margin-left:-4px}
+  .header-social a {width:31px;height:31px}
+  .header-social svg {width:15px;height:15px}
   .button-small {font-size:12px;min-height:40px;padding:10px 15px;gap:10px}
   .scene-controls {font-size:11px;bottom:2.5svh}
   .scene-controls .scroll-cue {bottom:6svh}
