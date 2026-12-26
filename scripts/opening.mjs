@@ -39,7 +39,11 @@ export function opening({c,base,lang,mark,button}) {
   </div>
   <div class="inside" tabindex="-1">
    <div class="container intro-content">
-    <p class="eyebrow"><span class="star" aria-hidden="true">✳</span> Nord Digital Agency</p>
+    <p class="eyebrow"><span class="star" aria-hidden="true">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/>
+     </svg>
+    </span> Nord Digital Agency</p>
     <h1>${c.headline}</h1>
     <p class="hero-intro">${c.intro}</p>
     <div class="hero-actions">${button(c.primary,'button button-gold')}<a class="text-link" href="#services">${c.secondary}<span aria-hidden="true">↓</span></a></div>
