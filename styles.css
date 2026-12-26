@@ -57,8 +57,8 @@ em {font:italic 1.04em/1 Georgia,serif;color:var(--gold)}
 .languages [aria-current] {color:#fff}
 .languages span {opacity:.55}
 .header-social {display:flex;align-items:center;gap:12px;margin-left:calc(clamp(20px,2.4vw,48px)*-0.42)}
-.header-social a {display:grid;place-items:center;width:34px;height:34px;border:1px solid #ffffff20;border-radius:50%;color:#d8d5ce;transition:color .25s,border-color .25s,background .25s,transform .25s}
-.header-social svg {width:17px;height:17px}
+.header-social a {display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid #ffffff20;border-radius:50%;color:#d8d5ce;transition:color .25s,border-color .25s,background .25s,transform .25s}
+.header-social svg {display:block;flex:none;width:17px;height:17px;max-width:17px}
 .header-social a:hover {color:var(--gold);border-color:#f2c37c88;background:#f2c37c12;transform:translateY(-2px)}
 .header-social a:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
 .menu-toggle,.mobile-nav {display:none}
@@ -274,8 +274,8 @@ body:not([data-lang]) .header {background:#0b0b0a}
   .brand>svg {width:32px}
   .header-actions {gap:12px}
   .header-social {gap:8px;margin-left:-4px}
-  .header-social a {width:31px;height:31px}
-  .header-social svg {width:15px;height:15px}
+  .header-social a {flex-basis:31px;width:31px;height:31px}
+  .header-social svg {width:15px;height:15px;max-width:15px}
   .button-small {font-size:12px;min-height:40px;padding:10px 15px;gap:10px}
   .scene-controls {font-size:11px;bottom:2.5svh}
   .scene-controls .scroll-cue {bottom:6svh}
